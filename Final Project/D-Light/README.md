@@ -392,7 +392,7 @@ The project requires participation from real users.
 
 ## 5. Evidence of Technical Development
 
-All code, firmware, CAD, and deployment scripts used in the final design are archived in [`code/`](code/). This is a snapshot of the team's main repository, [Yuge-225/D-Light (branch `day-flow-web-badge`)](https://github.com/Yuge-225/D-Light/tree/day-flow-web-badge), at commit `12b2b7a` (December 7, 2026). **TODO:** re-sync after the final assembly on December 9.
+All code, firmware, CAD, and deployment scripts used in the final design are archived in [`code/`](code/).
 
 ### 5.1 System Architecture
 
@@ -418,7 +418,7 @@ A second Raspberry Pi ("jarvis") with a joystick and a Mini PiTFT sits next to t
 | Adafruit I2C rotary encoder 4991 | mux ch 5 | `code/sunflower/hw/knob.py` |
 | USB speaker | any USB port; Piper TTS voice | `code/sunflower/hw/voice.py` |
 | USB webcam microphone | any USB port; records 7 s with `arecord` when the user talks to the flower on the web page | `code/web/talk.py` |
-| Second Raspberry Pi 5 ("jarvis") + Qwiic joystick (I2C 0x20) + Mini PiTFT 135×240 + USB speaker | Own power supply; vitamin D check-in | [`jarvis/dlight_health/jarvis_health.py`](https://github.com/Yuge-225/D-Light/tree/day-flow-web-badge/jarvis/dlight_health) in the team repository |
+| Second Raspberry Pi 5 ("jarvis") + Qwiic joystick (I2C 0x20) + Mini PiTFT 135×240 + USB speaker | Own power supply; vitamin D check-in | [`code/jarvis/dlight_health/jarvis_health.py`](code/jarvis/dlight_health/jarvis_health.py) |
 | Badge: Adafruit ESP32-S3 Reverse TFT Feather + LTR390 + 350 mAh LiPo | magnetic USB-C to the Pi | `code/badge/firmware/` |
 
 Wiring photos: [`code/docs/wiring/`](code/docs/wiring/). 3D-printed parts: [`code/3D_printings/`](code/3D_printings/), [`code/cad/`](code/cad/), [badge enclosure](code/badge/enclosure/). Laser-cut flower face and leaves: [`fabrication/`](fabrication/).
@@ -467,7 +467,7 @@ Everything needed to rebuild D-Light, by part:
 | Dock bridge | Runs on the sunflower's Raspberry Pi; reads the docked badge and posts its records to the sunflower program | [`code/badge/dock/`](code/badge/dock/README.md), demo mode in [`code/badge/dock/demo/`](code/badge/dock/demo/DEMO.md) |
 | Badge enclosure and dock cradle | Parametric case, flower lid and cable cradle (STL files included) | [`code/badge/enclosure/`](code/badge/enclosure/README.md) |
 | Sunflower program | Raspberry Pi 5: servos for the head, OLED face, three proximity sensors, knob, voice, sync server | [`code/sunflower/`](code/sunflower/), team repository [Yuge-225/D-Light](https://github.com/Yuge-225/D-Light) |
-| Second Pi ("jarvis") | Joystick and Mini PiTFT next to the flower. It first ran the rhythm game, then the vitamin D check-in replaced it | [`jarvis/`](https://github.com/Yuge-225/D-Light/tree/day-flow-web-badge/jarvis) in the team repository |
+| Second Pi ("jarvis") | Joystick and Mini PiTFT next to the flower. It first ran the rhythm game, then the vitamin D check-in replaced it | [`code/jarvis/`](code/jarvis/README.md) |
 | Web flower | Browser page fed by the same data: today's sunlight, growth, streak, "Talk to the flower" | [`code/web/`](code/web/README.md) |
 | Flower face | Printable faceplate for the OLED | [`fabrication/flower_face/`](fabrication/flower_face/) |
 | Final video | Edit list, ffmpeg build script and text renderer | [`video/`](video/) |
@@ -529,7 +529,14 @@ After making these changes on December 9, we asked classmates to try the system 
 
 ## 8. Final Design
 
-**TODO:** add photos of the final assembled sunflower and badge (Dec 9).
+### Final Prototype
+
+| | | |
+|---|---|---|
+| ![The final prototype on one desk: sunflower, docked badge, knob and laptop](images/final-design/final-01-setup.jpg) | ![The sunflower with its OLED face and leaves](images/final-design/final-02-flower.jpg) | ![The badge docked to the magnetic USB-C cable](images/final-design/final-03-badge-docked.jpg) |
+| ![The badge lit by a phone light while docked](images/final-design/final-04-badge-light.jpg) | ![The web page showing today's sunlight against the goal and the live light from the badge](images/final-design/final-05-web-sunlight.jpg) | ![The "Talk to the flower" panel on the web page](images/final-design/final-06-talk-to-flower.jpg) |
+
+*Photos of the final prototype: the whole setup, the sunflower, the docked badge, the badge under a phone light, the web page, and a conversation with the flower.*
 
 ### Final Video
 
@@ -579,6 +586,11 @@ The video was cut with ffmpeg. The edit list, build script and text renderer are
 
 ## 11. Use of AI and Other Assistance
 
-**TODO:** list every place AI was used and what it was used for (e.g. "Claude used for code assistance on the badge firmware", "Claude used to organize this README"). Initial concept sketches and reflections were done without AI.
+Our team used Claude (an AI assistant) during development in these places:
+
+- **Writing code.** Claude helped write the badge firmware, the dock bridge, the Raspberry Pi program for the sunflower, the web page and the vitamin D check-in.
+- **Debugging.** Claude helped us find and fix problems in both the hardware setup and the software.
+- **CAD and fabrication files.** Claude helped write the scripts that generate the 3D-printed parts and the laser-cut designs.
+- **Documentation.** Claude helped organize and format this README.
 
 Code from the team's other repositories: [Yuge-225/D-Light](https://github.com/Yuge-225/D-Light), [certaindragon3/Interactive-Lab-Hub](https://github.com/certaindragon3/Interactive-Lab-Hub/tree/Fall2026/Final%20Project/D-Light), [ht534-ui/Interactive-Lab-Hub](https://github.com/ht534-ui/Interactive-Lab-Hub/tree/Fall2026/Final%20Project/D-Light).
