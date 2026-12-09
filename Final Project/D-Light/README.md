@@ -312,8 +312,7 @@ The proposed data structure includes docking information, individual light and U
 
 A Python-based synthetic data generator was developed to simulate sunny, overcast, and indoor scenarios. This allows other system components to be developed and tested without depending on the completion of the full badge firmware.
 
-The initial sensor tests and data specification establish a foundation for the next stage of development. Outdoor UV validation, complete on-device data logging, and Raspberry Pi docking integration remain to be tested.
-
+The initial sensor tests and data specification establish a foundation for the next stage of development.
 **Development References:**
 
 - [Badge Design and Bring-Up Log](code/badge/README.md)
@@ -321,7 +320,9 @@ The initial sensor tests and data specification establish a foundation for the n
 - [Badge Data Format](code/badge/data-format.md)
 - [Synthetic Data Generator](code/badge/tools/fake_badge_data.py)
 
-*Insert photographs of the badge hardware and sensor test results here*
+![D-Light badge in its 3D-printed enclosure, connected to the dock by a USB-C cable](images/badge-docked.jpg)
+
+*The assembled badge: a 3D-printed enclosure with a sunflower-petal lid, the Reverse TFT display with its three buttons, the LTR390 light sensor window, and the magnetic USB-C dock connector.*
 
 ---
 
@@ -347,13 +348,13 @@ The complete system should demonstrate the following interactions:
 
 ### 4.2 Functional Prototype Demonstration
 
-The core loop was demonstrated at the functional check-off (week of December 1) and in a follow-up video for the teaching team.
+The core loop was demonstrated to the teaching team over Zoom at the functional check-off (week of December 1).
 
 - On December 1, the real badge was worn outdoors and docked to the Raspberry Pi. The bridge transferred 493 records (about 45 minutes of bright light), and the sunflower reacted with its face, voice, and head movement.
 - Check-off procedure and troubleshooting steps: [CHECKOFF.md](code/badge/dock/demo/CHECKOFF.md)
 - Demo modes for visitors (long-press D1 = sunny day, D2 = dark day): [DEMO.md](code/badge/dock/demo/DEMO.md)
 
-**TODO:** add the check-off video link and photos.
+**Check-off video:** [Functional check-off recording](https://drive.google.com/file/d/1Fq05nITxBRt0wu3K4A71bqWxx9-syFFB/view?usp=sharing)
 
 ### 4.3 Human Interaction Testing
 
@@ -374,7 +375,6 @@ The project requires participation from real users.
 - Interaction failures or usability issues.
 - Design modifications based on testing.
 
-[Add actual participants, procedure, observations, and results after testing.]
 
 ---
 
@@ -403,7 +403,27 @@ All code, firmware, CAD, and deployment scripts used in the final design are arc
 
 Wiring photos: [`code/docs/wiring/`](code/docs/wiring/). 3D-printed parts: [`code/3D_printings/`](code/3D_printings/), [`code/cad/`](code/cad/), [badge enclosure](code/badge/enclosure/). Laser-cut flower face and leaves: [`fabrication/`](fabrication/).
 
-### 5.3 How the Sunflower Decides
+### 5.3 3D-Printed Parts
+
+We printed every part on Bambu Lab printers (X1 Carbon and H2S) with a 0.4 mm nozzle, 15% grid infill, and an automatic brim. The sliced project files are in [`code/3D_printings/`](code/3D_printings/). They open in Bambu Studio with the settings below already applied, so a part can be reprinted without setting anything up again.
+
+| Part | Sliced file | Printer | Material | Layer height | Walls | Supports | Time | Filament |
+|---|---|---|---|---|---|---|---|---|
+| Pot body | `pot_body.gcode.3mf` | X1C | Bambu PLA Matte | 0.28 mm | 2 | None | 2 h 35 min | 143 g |
+| Pot ring | `pot_ring.gcode.3mf` | X1C | Bambu PLA Matte | 0.28 mm | 2 | None | 54 min | 44 g |
+| Bottom servo mount | `MG90S_base_fit.gcode.3mf` | X1C | Bambu PLA Matte | 0.20 mm | 2 | None | 28 min | 12 g |
+| Top servo support | `MG90S_support.gcode.3mf` | X1C | Bambu PLA Matte | 0.20 mm | 2 | Tree (auto) | 47 min | 19 g |
+| Stem (PLA) | `stem_v1.gcode.3mf` | H2S | Bambu PLA Matte | 0.20 mm | 3 | None | 1 h 43 min | 40 g |
+| Stem (PETG) | `stem_petg.gcode.3mf` | H2S | Bambu PETG Basic | 0.20 mm | 3 | None | 4 h 9 min | 37 g |
+
+The source models (`.stl`) are in the same folder. Note that `stem_v1` wobbled because the servo shaft carried all the side load, which led to the v2 base and stem described in Section 6.
+
+Parts generated from code:
+
+- **v2 base, v2 stem, and flower head**: [`code/cad/`](code/cad/) (build123d). Fit clearances are set once in `code/cad/params.py` (`FIT` and `PRESS`) and come from the calibration coupons in the same folder, printed in PLA at 0.2 mm with 15% infill and no supports.
+- **Badge enclosure and dock cradle**: [`code/badge/enclosure/`](code/badge/enclosure/), with ready-to-print STLs in `out/`.
+
+### 5.4 How the Sunflower Decides
 
 `code/sunflower/logic/exposure.py` turns a day of samples into:
 
@@ -413,7 +433,7 @@ Wiring photos: [`code/docs/wiring/`](code/docs/wiring/). 3D-printed parts: [`cod
 
 The head lifts at a score of 0.7 or above, stays neutral at 0.35 or above, and droops below that. A UV dose of 2 SED or more triggers a sunscreen reminder. The device estimates and suggests only; it does not diagnose.
 
-### 5.4 How to Run
+### 5.5 How to Run
 
 See [`code/README.md`](code/README.md) for how to run, deploy, and update the system. Quick start without hardware: `python3 -m sunflower.app --sim`. Tests: `python3 -m pytest -q tests`.
 
@@ -436,12 +456,12 @@ See [`code/README.md`](code/README.md) for how to run, deploy, and update the sy
 
 ## 7. Test with Users
 
-**TODO:** fill in from the December 7 testing session.
+**TODO:** fill in the observations and feedback from the December 7 testing session.
 
 | | |
 |---|---|
-| Date / location | December 7, 2026, … |
-| Participants | N = …, classmates outside our team (roles/background) |
+| Date / location | December 7, 2026, in class (final presentation / demo session) |
+| Participants | About 6–7 classmates outside our team. All agreed to appear in photos and video. |
 | Task | e.g. wear the badge (or use demo mode), dock it, watch the flower, talk to it |
 | What we observed | … |
 | What participants said | … |
@@ -454,7 +474,21 @@ See [`code/README.md`](code/README.md) for how to run, deploy, and update the sy
 | 2 | … | … |
 | 3 | … | … |
 
-**Testing video:** **TODO:** add a link to a video of people testing the project.
+### Testing Photos
+
+| | |
+|---|---|
+| ![Classmates looking at the D-Light web page together](images/user-testing/test-01.jpg) | ![A classmate using the web page while a teammate explains](images/user-testing/test-02.jpg) |
+| ![A classmate trying the system while a teammate stands beside them](images/user-testing/test-03.jpg) | ![A classmate looking at the web page, with the sunflower and badge on the table](images/user-testing/test-04.jpg) |
+| ![A classmate trying the badge with a phone light while a teammate points at it](images/user-testing/test-05.jpg) | ![Two classmates going through the web page and the physical controls](images/user-testing/test-06.jpg) |
+| ![Classmates watching the sunflower move while a teammate operates the laptop](images/user-testing/test-07.jpg) | |
+
+*Photos from the December 7 session: classmates outside our team trying the badge, the sunflower, and the web page.*
+
+### Testing Videos
+
+- [Testing video 1](https://drive.google.com/file/d/1Xjs8fMmRUmXuSlzqWRpsD_-eon4OjpNH/view?usp=share_link)
+- [Testing video 2](https://drive.google.com/file/d/160E2UaDUlEmml15dASJHA5oVoRS8hnsF/view?usp=share_link)
 
 ---
 
