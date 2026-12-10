@@ -454,6 +454,17 @@ Everything needed to rebuild D-Light, by part:
 | Flower face | Printable faceplate for the OLED | [`fabrication/flower_face/`](fabrication/flower_face/) |
 | Final video | Edit list, ffmpeg build script and text renderer | [`video/`](video/) |
 
+### 5.7 Build Order
+
+1. **Print the parts.** Print the small fit tests first, then the pot, ring, servo mounts and stem (settings in 5.3), and the badge case and dock cradle from [`code/badge/enclosure/out/`](code/badge/enclosure/out/).
+2. **Cut the faceplate and leaves.** Use the files in [`fabrication/`](fabrication/).
+3. **Build the flower.** Center the servos (`tools/servo_test.py --center`), fix the base servo mount in the pot, attach the stem, then fit the flower head and the two leaf servos.
+4. **Wire the electronics.** Put the Servo pHAT on the Raspberry Pi (ch 0/1 = head, ch 2/3 = leaves). Plug the pHAT's Qwiic into the mux's Main port and every other board into a mux channel (table in 5.2). Power the Pi from its own USB-C supply, not through the pHAT.
+5. **Set up the Pi.** Follow [`code/README.md`](code/README.md): install the voice model, calibrate the servos and leaves, install the boot services, then run the self-test.
+6. **Build the badge.** Put the board, light sensor and battery in the case, flash the firmware ([`code/badge/firmware/README.md`](code/badge/firmware/README.md)), and fix the cradle next to the pot.
+7. **Set up the second Pi** for the vitamin D check-in ([`code/jarvis/README.md`](code/jarvis/README.md)).
+8. **Check the loop.** Dock the badge, and the flower should react. Troubleshooting: [`CHECKOFF.md`](code/badge/dock/demo/CHECKOFF.md).
+
 ---
 
 ## 6. Evidence of Iteration
