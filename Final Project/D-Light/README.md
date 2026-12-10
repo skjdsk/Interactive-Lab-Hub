@@ -368,25 +368,7 @@ The final video, filmed with the finished prototype, is in [Section 8](#8-final-
 
 ### 4.3 Human Interaction Testing
 
-The project requires participation from real users.
-
 **What we did:** At the final presentations on December 7, 2026, classmates and visitors tried the prototype themselves at our table: the badge, the sunflower and the web page. The showcase part of the [final video](#8-final-design) (from 2:10) was filmed there. Photos, videos and results are in [Section 7](#7-test-with-users).
-
-**Testing objectives:**
-
-- Determine whether users understand the sunflower's expressive movements.
-- Observe whether users can successfully dock the badge.
-- Evaluate whether mood input is understandable and easy to use.
-- Assess whether feedback is understandable and actionable.
-- Identify confusing or unreliable interactions.
-
-**Evidence to collect:**
-
-- Videos of participants interacting with the prototype.
-- Observations and user feedback.
-- Interaction failures or usability issues.
-- Design modifications based on testing.
-
 
 ---
 
@@ -507,7 +489,7 @@ Everything needed to rebuild D-Light, by part:
 | 1 | The product is about sunshine, but it is not clear what sunshine does for the body. | We linked sunlight to vitamin D. A personal vitamin D model estimates the daily need and how much comes from sun, food and supplements. The web page has a new Health tab, and the flower mentions vitamin D in its morning brief and evening summary. |
 | 2 | The rhythm game felt abrupt and had no connection to the product. | We replaced it with a vitamin D check-in on the same joystick and Mini PiTFT: today's sun, a supplement question, a food carousel and a result ring. The game's code stays in the repository. |
 
-After making these changes on December 9, we asked classmates to try the system again.
+After making these changes on December 9, we asked classmates to try the system again. They found the vitamin D explanation clearer.
 
 ### Testing Photos
 
@@ -604,3 +586,5 @@ Our team used Claude (an AI assistant) during development in these places:
 - **Debugging.** Claude helped us find and fix problems in both the hardware setup and the software.
 - **CAD and fabrication files.** Claude helped write the scripts that generate the 3D-printed parts and the laser-cut designs.
 - **Documentation.** Claude helped organize and format this README.
+
+Initial concept sketches and idea exploration were done without AI.
