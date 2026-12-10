@@ -567,7 +567,19 @@ The video was cut with ffmpeg. The edit list, build script and text renderer are
 
 ## 9. Reflection
 
-**TODO:** what we learned, and what we wish we had known at the start.
+### What we learned
+
+**Hardware is fussy.** Most of our bugs showed up where parts meet: power, wiring and sensor timing. Each fix was small, but finding it took a while.
+
+**3D printing is also mechanics.** A flower on a servo has to stay up. Our first stem kept wobbling and tipping over because the servo shaft carried all the side load. We ended up redesigning the stem and base several times, adding a collar and screwing the horn in instead of gluing it.
+
+**Simpler is better.** Switching from wireless transfer to a magnetic USB-C dock removed a whole group of problems.
+
+**Users see what we can't.** We made a product about sunshine, but testers didn't know why sunshine matters for the body, and they found the rhythm game random. We were too close to the idea to notice. Their feedback led us to vitamin D and a vitamin D check-in.
+
+### What we wish we'd known
+
+Keep one shared repository from the start. Our code ended up in several repos, and near the end it was hard to tell which copy was the latest.
 
 ---
 
@@ -575,12 +587,12 @@ The video was cut with ffmpeg. The edit list, build script and text renderer are
 
 | Member | Contributions |
 |---|---|
-| Jiesen (Jason) Huang | **TODO** (e.g. badge firmware, enclosure, dock bridge, demo mode) |
-| Serena Tsai | **TODO** (e.g. concept, storyboards, documentation, web page) |
-| Yuge Xu | **TODO** (e.g. sunflower software, servos, integration, 3D printing) |
-| Youzhu Jin | **TODO** |
-| Zijii Zhang | **TODO** (e.g. CAD / 3D-printed pot and base) |
-| Terence Zhang | **TODO** |
+| Jiesen (Jason) Huang | Badge. Enclosure and fabrication. Sunflower program. Functional check-off. |
+| Serena Tsai | Structure and 3D printing. User testing. Documentation and README. Final video. |
+| Yuge Xu | Concept and exploration. Sunflower program. Web page and vitamin D. Structure and 3D printing. Final video. |
+| Youzhu Jin | Concept and exploration. User testing. Documentation and README. Final video. |
+| Zijii Zhang | Concept and exploration. Enclosure and fabrication. Structure and 3D printing. Final video. |
+| Terence Zhang | Badge. Enclosure and fabrication. Structure and 3D printing. Functional check-off. Final video. |
 
 ---
 
@@ -592,5 +604,3 @@ Our team used Claude (an AI assistant) during development in these places:
 - **Debugging.** Claude helped us find and fix problems in both the hardware setup and the software.
 - **CAD and fabrication files.** Claude helped write the scripts that generate the 3D-printed parts and the laser-cut designs.
 - **Documentation.** Claude helped organize and format this README.
-
-Code from the team's other repositories: [Yuge-225/D-Light](https://github.com/Yuge-225/D-Light), [certaindragon3/Interactive-Lab-Hub](https://github.com/certaindragon3/Interactive-Lab-Hub/tree/Fall2026/Final%20Project/D-Light), [ht534-ui/Interactive-Lab-Hub](https://github.com/ht534-ui/Interactive-Lab-Hub/tree/Fall2026/Final%20Project/D-Light).
